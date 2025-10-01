@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amos Mensah | Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+    <style>
+        /* CSS Variables for Consistent Design - Enhanced Colors */
+        :root {
+            --primary: #0a0e17;
+            --primary-light: #1a1d29;
+            --secondary: #e6c34e;
+            --secondary-light: #f4dc8f;
+            --secondary-dark: #d4b23a;
+            --accent: #2a9d8f;
+            --accent-light: #44c7b8;
+            --accent-dark: #1e7d72;
+            --light: #f5f5f5;
+            --light-transparent: rgba(245, 245, 245, 0.8);
+            --dark: #333;
+            --gray: #e0e0e0;
+            --transition: all 0.3s ease;
+            --transition-slow: all 0.5s ease;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            line-height: 1.6;
+            color: var(--light);
+            background-color: var(--primary);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: var(--secondary);
+            display: inline-block;
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 80%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--secondary), var(--accent), transparent);
+            bottom: -15px;
+            left: 10%;
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: var(--light-transparent);
+            max-width: 700px;
+            margin: 30px auto 0;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary), var(--secondary-dark));
+            color: var(--primary);
+            padding: 14px 35px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--secondary-light), var(--secondary));
+            transition: var(--transition-slow);
+            z-index: -1;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn:hover::before {
+            left: 0;
+        }
+
+        /* Header & Navigation - Enhanced */
+        header {
+            background-color: rgba(10, 14, 23, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(15px);
+            transition: var(--transition);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            padding: 15px 0;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--secondary);
+            padding: 5px;
+            box-shadow: 0 0 20px rgba(230, 195, 78, 0.4);
+            transition: var(--transition);
+        }
+
+        .logo-img:hover {
+            transform: rotate(10deg);
+            box-shadow: 0 0 25px rgba(230, 195, 78, 0.6);
+        }
+
+        .logo-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+        .logo-text {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: var(--secondary);
+            text-shadow: 0 0 10px rgba(230, 195, 78, 0.3);
+        }
+
+        nav.nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        nav a {
+            color: var(--light);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            transition: var(--transition);
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: white;
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        /* Hero Section with Carousel - Enhanced */
+        .hero {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            margin-top: 70px;
+        }
+
+        .carousel {
+            height: 100%;
+            position: relative;
+        }
+
+        .carousel-inner {
+            height: 100%;
+            position: relative;
+        }
+
+        .carousel-item {
+            height: 100%;
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 1s ease;
+            background-size: cover;
+            background-position: center 25%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-item.active {
+            opacity: 1;
+        }
+
+        .carousel-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(10, 14, 23, 0.8), rgba(10, 14, 23, 0.9));
+        }
+
+        .carousel-content {
+            text-align: center;
+            z-index: 2;
+            position: relative;
+            max-width: 700px;
+            padding: 0 20px;
+            transform: translateY(50px);
+            opacity: 0;
+            transition: var(--transition-slow);
+        }
+
+        .carousel-item.active .carousel-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .carousel-content h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--light);
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+            line-height: 1.1;
+        }
+
+        .carousel-content h1 span {
+            color: var(--secondary);
+            position: relative;
+            display: inline-block;
+        }
+
+        .carousel-content h1 span::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: rgba(230, 195, 78, 0.3);
+            z-index: -1;
+            border-radius: 4px;
+        }
+
+        .carousel-content p {
+            font-size: 1.3rem;
+            margin-bottom: 35px;
+            color: var(--light-transparent);
+        }
+
+        .carousel-controls {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 10;
+        }
+
+        .carousel-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .carousel-dot.active {
+            background: var(--secondary);
+            transform: scale(1.3);
+            border-color: var(--light);
+        }
+
+        .carousel-dot:hover {
+            background: var(--secondary-light);
+        }
+
+        /* About Section - Enhanced */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .profile-img {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .profile-img::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            z-index: -1;
+            border-radius: 20px;
+            opacity: 0.7;
+        }
+
+        .profile-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition-slow);
+            filter: grayscale(20%);
+        }
+
+        .profile-img:hover img {
+            transform: scale(1.05);
+            filter: grayscale(0%);
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            color: var(--secondary);
+            position: relative;
+            display: inline-block;
+        }
+
+        .about-text h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--light-transparent);
+            font-size: 1.05rem;
+        }
+
+        /* Gallery Section - Enhanced */
+        .gallery {
+            background-color: var(--primary-light);
+            position: relative;
+        }
+
+        .gallery::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="%23e6c34e" opacity="0.03"><polygon points="0,0 1000,50 1000,100 0,100"/></svg>');
+            background-size: cover;
+            z-index: 0;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .gallery-item {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 280px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 60%, rgba(10, 14, 23, 0.8));
+            z-index: 1;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .gallery-item:hover::before {
+            opacity: 1;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-slow);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        /* Lightbox Styles - Enhanced */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 90vh;
+            border-radius: 10px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            background: rgba(0, 0, 0, 0.5);
+            border: none;
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .lightbox-close:hover {
+            background: var(--secondary);
+            color: var(--primary);
+            transform: rotate(90deg);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+            padding: 0 25px;
+        }
+
+        .lightbox-prev, .lightbox-next {
+            background: rgba(0, 0, 0, 0.5);
+            border: none;
+            color: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .lightbox-prev:hover, .lightbox-next:hover {
+            background: var(--secondary);
+            color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .lightbox-counter {
+            position: absolute;
+            bottom: -45px;
+            left: 0;
+            color: white;
+            font-size: 1.1rem;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+
+        /* Vision & Mission - Enhanced */
+        .vision-mission {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vision-mission::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+            opacity: 0.1;
+            border-radius: 50%;
+        }
+
+        .vm-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 50px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .vm-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 45px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vm-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--secondary), var(--accent));
+            transition: var(--transition);
+        }
+
+        .vm-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--secondary);
+        }
+
+        .vm-card:hover::before {
+            width: 8px;
+        }
+
+        .vm-card i {
+            font-size: 2.8rem;
+            color: var(--secondary);
+            margin-bottom: 25px;
+            display: inline-block;
+            transition: var(--transition);
+        }
+
+        .vm-card:hover i {
+            transform: scale(1.1);
+        }
+
+        .vm-card h3 {
+            font-size: 1.9rem;
+            margin-bottom: 25px;
+            color: var(--secondary);
+        }
+
+        /* Businesses Section - Enhanced */
+        .businesses {
+            padding: 6rem 0;
+            background: var(--primary-light);
+            position: relative;
+        }
+
+        .businesses::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--secondary), transparent);
+        }
+
+        .businesses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .business-card {
+            background: var(--primary);
+            padding: 2.8rem 2.2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .business-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: var(--transition);
+        }
+
+        .business-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .business-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .business-image {
+            height: 220px;
+            overflow: hidden;
+            margin-bottom: 1.8rem;
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .business-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(230, 195, 78, 0.2), rgba(42, 157, 143, 0.2));
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 1;
+        }
+
+        .business-card:hover .business-image::before {
+            opacity: 1;
+        }
+
+        .business-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-slow);
+        }
+
+        .business-card:hover .business-image img {
+            transform: scale(1.08);
+        }
+
+        .business-icon {
+            font-size: 2.8rem;
+            color: var(--secondary);
+            margin-bottom: 1.8rem;
+            transition: var(--transition);
+        }
+
+        .business-card:hover .business-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .business-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.2rem;
+            color: var(--secondary);
+        }
+
+        .business-card p {
+            color: var(--light-transparent);
+            margin-bottom: 1.8rem;
+            flex-grow: 1;
+            line-height: 1.7;
+        }
+
+        .business-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .business-link:hover {
+            color: var(--secondary);
+            gap: 12px;
+        }
+
+        /* Contact Section - Enhanced */
+        .contact-section {
+            background-color: var(--primary-light);
+            position: relative;
+        }
+
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, var(--secondary) 0%, transparent 70%);
+            opacity: 0.05;
+            border-radius: 50%;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 35px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(230, 195, 78, 0.1), rgba(42, 157, 143, 0.1));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--secondary);
+        }
+
+        .contact-card:hover::before {
+            opacity: 1;
+        }
+
+        .contact-card i {
+            font-size: 2.8rem;
+            color: var(--secondary);
+            margin-bottom: 25px;
+            transition: var(--transition);
+        }
+
+        .contact-card:hover i {
+            transform: scale(1.1);
+        }
+
+        .contact-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 18px;
+            color: var(--secondary);
+        }
+
+        .contact-card p {
+            color: var(--light-transparent);
+            margin-bottom: 12px;
+        }
+
+        .contact-card .contact-label {
+            font-size: 0.95rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-top: 8px;
+            display: inline-block;
+            padding: 5px 15px;
+            background: rgba(42, 157, 143, 0.1);
+            border-radius: 20px;
+            transition: var(--transition);
+        }
+
+        .contact-card:hover .contact-label {
+            background: rgba(230, 195, 78, 0.2);
+            color: var(--secondary);
+        }
+
+        /* CTA Section - Enhanced */
+        .cta-section {
+            text-align: center;
+            background: linear-gradient(135deg, rgba(10, 14, 23, 0.9), rgba(26, 29, 41, 0.9));
+            color: white;
+            padding: 5rem 2rem;
+            border-radius: 20px;
+            max-width: 850px;
+            margin: 0 auto;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(230, 195, 78, 0.1) 0%, transparent 70%);
+            animation: pulse 8s infinite linear;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .cta-section h3 {
+            font-size: 2.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section p {
+            position: relative;
+            z-index: 1;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* Footer - Enhanced */
+        footer {
+            background-color: #080b12;
+            padding: 70px 0 25px;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--secondary), transparent);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 25px;
+            text-shadow: 0 0 10px rgba(230, 195, 78, 0.3);
+        }
+
+        .footer-links h4, .footer-social h4 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: var(--secondary);
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-links h4::after, .footer-social h4::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+            transform: translateX(5px);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background: var(--secondary);
+            transform: translateY(-5px) scale(1.1);
+        }
+
+        .social-icons a:hover i {
+            color: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid var(--primary-light);
+            color: #999;
+            font-size: 0.95rem;
+        }
+
+        /* Scroll to Top Button */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--secondary);
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+            z-index: 999;
+            box-shadow: var(--shadow);
+        }
+
+        .scroll-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            background: var(--secondary-light);
+            transform: translateY(-5px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .carousel-content h1 {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .about-content, .vm-container {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .carousel-content h1 {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 15px 0;
+            }
+
+            nav.nav-links {
+                display: none;
+                flex-direction: column;
+                background: var(--primary-light);
+                position: absolute;
+                top: 100%;
+                right: 0;
+                width: 100%;
+                padding: 1.5rem 0;
+                text-align: center;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            nav.nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero {
+                margin-top: 60px;
+                height: 85vh;
+            }
+
+            .carousel-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title h2 {
+                font-size: 2.3rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+
+            .logo-text {
+                font-size: 1.6rem;
+            }
+
+            .lightbox-prev, .lightbox-next {
+                width: 45px;
+                height: 45px;
+                font-size: 1.3rem;
+            }
+
+            .businesses-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            section {
+                padding: 80px 0;
+            }
+
+            .hero {
+                height: 75vh;
+            }
+
+            .carousel-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .vm-card, .business-card {
+                padding: 30px 25px;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .logo-container {
+                gap: 10px;
+            }
+
+            .logo-img {
+                width: 45px;
+                height: 45px;
+            }
+
+            .logo-text {
+                font-size: 1.4rem;
+            }
+
+            .lightbox-nav {
+                padding: 0 15px;
+            }
+
+            .scroll-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header data-aos="fade-down">
+        <div class="container header-container">
+            <div class="logo-container">
+                <div class="logo-img">
+                    <img src="uploads\AMOSLOGGO.jpg" alt="Amos Mensah Logo">
+                </div>
+                <a href="#" class="logo-text">Amos Mensah</a>
+            </div>
+
+            <button class="menu-toggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav id="main-nav" class="nav-links">
+                <a href="#home" class="active">Home</a>
+                <a href="#about">About</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#vision-mission">Vision & Mission</a>
+                <a href="#businesses">Businesses</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-to-top" id="scrollToTop">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <!-- Hero Section with Carousel -->
+    <section id="home" class="hero">
+        <div class="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active" style="background-image: url('uploads/AMOS MENSAH 4.jpg');">
+                    <div class="carousel-content" data-aos="fade-up" data-aos-delay="300">
+                        <h1>Amos <span>Mensah</span></h1>
+                        <p>Entrepreneur, Visionary, Creative Professional</p>
+                        <a href="#about" class="btn">Explore My Journey</a>
+                    </div>
+                </div>
+                <div class="carousel-item" style="background-image: url('uploads/FB_IMG_1756854825003.jpg');">
+                    <div class="carousel-content" data-aos="fade-up" data-aos-delay="300">
+                        <h1>Music <span>Minister</span></h1>
+                        <p>Ministering to the people of God </p>
+                        <a href="#businesses" class="btn">Discover My Ventures</a>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-controls">
+                <div class="carousel-dot active" data-index="0"></div>
+                <div class="carousel-dot" data-index="1"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Biography</h2>
+                <p>Get to know the person behind the businesses and ministry</p>
+            </div>
+            <div class="about-content">
+                <div class="profile-img" data-aos="fade-right">
+                    <img src="uploads/6D4A7644.jpg" alt="Amos Mensah">
+                </div>
+                <div class="about-text" data-aos="fade-left" data-aos-delay="200">
+                    <h3>About Amos Mensah</h3>
+                    <p>Amos Osei Mensah Bonsu, known professionally as Amos Mensah, is a multifaceted entrepreneur with a passion for creating impactful businesses across various industries.</p>
+                    <p>With a keen eye for opportunity and a dedication to excellence, Amos has established several successful ventures that reflect his diverse interests and commitment to quality service.</p>
+                    <p>His journey in entrepreneurship began with a vision to create spaces and experiences that enrich people's lives, whether through hospitality, events, beauty services, or fashion.</p>
+                    <p>Amos continues to expand his business portfolio while maintaining the core values that have guided his success: integrity, innovation, and customer satisfaction.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section with Lightbox -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Gallery</h2>
+                <p>A visual journey through my professional and personal moments</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item" data-index="0" data-aos="fade-up" data-aos-delay="100">
+                    <img src="uploads/AMOS MENSAH 3.jpg" alt="Amos Mensah">
+                </div>
+                <div class="gallery-item" data-index="1" data-aos="fade-up" data-aos-delay="200">
+                    <img src="uploads/AMOS MENSAH 4.jpg" alt="Amos Mensah">
+                </div>
+                <div class="gallery-item" data-index="2" data-aos="fade-up" data-aos-delay="300">
+                    <img src="uploads/FB_IMG_1756854825003.jpg" alt="Amos Mensah">
+                </div>
+                <div class="gallery-item" data-index="3" data-aos="fade-up" data-aos-delay="400">
+                    <img src="uploads/6D4A7644.jpg" alt="Amos Mensah">
+                </div>
+                <div class="gallery-item" data-index="4" data-aos="fade-up" data-aos-delay="500">
+                    <img src="uploads\6K2A9814_reblum.jpg" alt="Amos Mensah">
+                </div>
+                <div class="gallery-item" data-index="5" data-aos="fade-up" data-aos-delay="600">
+                    <img src="uploads\FB_IMG_1757272430514.jpg" alt="Amos Mensah">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightbox-close">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="lightbox-content">
+            <img class="lightbox-img" id="lightbox-img" src="" alt="">
+            <div class="lightbox-counter" id="lightbox-counter"></div>
+        </div>
+        <div class="lightbox-nav">
+            <button class="lightbox-prev" id="lightbox-prev">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="lightbox-next" id="lightbox-next">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Vision & Mission Section -->
+    <section id="vision-mission" class="vision-mission">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Vision & Mission</h2>
+                <p>The guiding principles that shape my journey and businesses</p>
+            </div>
+            <div class="vm-container">
+                <div class="vm-card" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-eye"></i>
+                    <h3>Vision</h3>
+                    <p>To create a portfolio of businesses that not only generate economic value but also contribute positively to communities, inspire innovation in their respective industries, and set new standards for excellence and customer experience.</p>
+                </div>
+                <div class="vm-card" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-bullseye"></i>
+                    <h3>Mission</h3>
+                    <p>To develop and manage diverse business ventures that deliver exceptional value through quality products and services, foster sustainable growth, empower teams, and build lasting relationships with customers, partners, and communities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Businesses Section -->
+    <section id="businesses" class="businesses">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Businesses I Run</h2>
+                <p>Creating value across multiple industries with passion and purpose</p>
+            </div>
+
+            <div class="businesses-grid">
+                <!-- Casa OSKA -->
+                <div class="business-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="business-image">
+                        <img src="uploads\FINAL FINALwhite.png" alt="Casa OSKA">
+                    </div>
+                    <h3>Casa OSKA</h3>
+                    <p>A premium hospitality brand offering unique accommodation experiences that blend comfort, style, and local culture. Casa OSKA provides exceptional stays that create lasting memories for travelers seeking authentic experiences.</p>
+                    <a href="#contact" class="business-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <!-- Event Groovers -->
+                <div class="business-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="business-image">
+                        <img src="uploads\EVENTLOGO.jpg" alt="Event Groovers">
+                    </div>
+                    <h3>Event Groovers</h3>
+                    <p>Full-service event planning and management company specializing in creating memorable experiences for corporate and social events. From intimate gatherings to large-scale productions, we bring visions to life with precision and creativity.</p>
+                    <a href="#contact" class="business-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <!-- Hairven & Scissors -->
+                <div class="business-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="business-image">
+                        <img src="uploads\HAIRVENLOGO.jpg" alt="Hairven & Scissors">
+                    </div>
+                    <h3>Hairven & Scissors</h3>
+                    <p>An upscale salon offering premium hair care services, styling, and beauty treatments in a relaxing and luxurious environment. Our expert stylists provide personalized services that enhance natural beauty and boost confidence.</p>
+                    <a href="#contact" class="business-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <!-- Beaus & Belles Collections -->
+                <div class="business-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="business-image">
+                        <img src="uploads\BEAUS.jpg" alt="Beaus & Belles Collections">
+                    </div>
+                    <h3>Beaus & Belles Collections</h3>
+                    <p>A fashion brand curating stylish and sophisticated apparel collections for modern men and women who appreciate quality and design. We blend contemporary trends with timeless elegance to create versatile wardrobe essentials.</p>
+                    <a href="#contact" class="business-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Melodia -->
+                <div class="business-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="business-image">
+                        <img src="uploads/Melodiafff.ARS.png" alt="Melodia Music Academy">
+                    </div>
+                    <h3>Melodia</h3>
+                    <p>A music academy, creative studio and artist development hub. Training hearts and voices for worship and performance — lessons, production and mentorship for aspiring gospel artists and church musicians.</p>
+                    <a href="#contact" class="business-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Amos Mensah Ministries -->
+                <div class="business-card" data-aos="fade-up" data-aos-delay="600">
+                    <div class="business-image">
+                        <img src="uploads\amos mensah ministries final.png" alt="Amos Mensah Ministries">
+                    </div>
+                    <h3>Amos Mensah Ministries</h3>
+                    <p>The gospel music and ministry arm dedicated to spreading the gospel of Christ through music, worship events, outreach, and mentorship. Creating lasting impact through powerful music, heartfelt worship, and practical community service.</p>
+                    <a href="#contact" class="business-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Contact</h2>
+                <p>Get in touch for collaborations, inquiries, or just to say hello</p>
+            </div>
+            <div class="contact-grid">
+                <!-- Location Card -->
+                <div class="contact-card" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Location</h3>
+                    <p>Accra, Ghana</p>
+                    <div class="contact-label">Tap for directions</div>
+                </div>
+                
+                <!-- Personal WhatsApp -->
+                <a href="https://wa.me/233540318130" target="_blank" rel="noopener noreferrer" class="contact-card" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>Personal WhatsApp</h3>
+                    <p>0540 318 130</p>
+                    <div class="contact-label">Tap to chat on WhatsApp</div>
+                </a>
+                
+                <!-- Melodia WhatsApp -->
+                <a href="https://wa.me/233540318130" target="_blank" rel="noopener noreferrer" class="contact-card" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>Melodia WhatsApp</h3>
+                    <p>0540 318 130</p>
+                    <div class="contact-label">Tap to chat on WhatsApp</div>
+                </a>
+                
+                <!-- Ministry WhatsApp -->
+                <a href="https://wa.me/233540318130" target="_blank" rel="noopener noreferrer" class="contact-card" data-aos="fade-up" data-aos-delay="400">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>Ministry WhatsApp</h3>
+                    <p>0540 318 130</p>
+                    <div class="contact-label">Tap to chat on WhatsApp</div>
+                </a>
+                
+                <!-- Real Estate & Others -->
+                <a href="tel:+233200767469" class="contact-card" data-aos="fade-up" data-aos-delay="500">
+                    <i class="fas fa-phone"></i>
+                    <h3>Real Estate & Others</h3>
+                    <p>0200 767 469</p>
+                    <div class="contact-label">Tap to call</div>
+                </a>
+                
+                <!-- Personal Email -->
+                <a href="mailto:blessedawazzy19@gmail.com" class="contact-card" data-aos="fade-up" data-aos-delay="600">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Personal Email</h3>
+                    <p>blessedawazzy19@gmail.com</p>
+                    <div class="contact-label">Tap to send email</div>
+                </a>
+                
+                <!-- Business Email -->
+                <a href="mailto:info.casaoska@gmail.com" class="contact-card" data-aos="fade-up" data-aos-delay="700">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Business Email</h3>
+                    <p>info.casaoska@gmail.com</p>
+                    <div class="contact-label">Tap to send email</div>
+                </a>
+                
+                <!-- Music/Bookings Email -->
+                <a href="mailto:amosmensahministries@gmail.com" class="contact-card" data-aos="fade-up" data-aos-delay="800">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Music/Bookings</h3>
+                    <p>amosmensahministries@gmail.com</p>
+                    <div class="contact-label">Tap to send email</div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <div class="container">
+        <div class="cta-section" data-aos="zoom-in">
+            <h3>Ready to Collaborate?</h3>
+            <p>Let's work together to create something amazing</p>
+            <a href="#contact" class="btn">Get In Touch Today</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">Amos Mensah</div>
+                    <p>Entrepreneur, Visionary, Creative Professional dedicated to building businesses that make a difference.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#vision-mission">Vision & Mission</a></li>
+                        <li><a href="#businesses">Businesses</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4>Connect With Me</h4>
+                    <div class="social-icons">
+                        <a href="https://instagram.com/amosmensah" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                        <a href="https://twitter.com/amosmensah" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitter"></i></a>
+                        <a href="https://facebook.com/amosmensah" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://linkedin.com/in/amosmensah" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Amos Mensah. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        // Initialize AOS animations
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+
+        // Mobile menu toggle
+        const toggleBtn = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('#main-nav');
+
+        toggleBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            // Change icon based on menu state
+            const icon = toggleBtn.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                toggleBtn.querySelector('i').classList.remove('fa-times');
+                toggleBtn.querySelector('i').classList.add('fa-bars');
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Update active navigation link based on scroll position
+        function updateActiveNavLink() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentSection}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // Scroll to top functionality
+        const scrollToTopBtn = document.getElementById('scrollToTop');
+        
+        window.addEventListener('scroll', () => {
+            updateActiveNavLink();
+            
+            // Show/hide scroll to top button
+            if (window.scrollY > 500) {
+                scrollToTopBtn.classList.add('active');
+            } else {
+                scrollToTopBtn.classList.remove('active');
+            }
+        });
+
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Carousel functionality
+        const carouselItems = document.querySelectorAll('.carousel-item');
+        const carouselDots = document.querySelectorAll('.carousel-dot');
+        let currentSlide = 0;
+        let slideInterval;
+
+        function showSlide(index) {
+            // Hide all slides
+            carouselItems.forEach(item => item.classList.remove('active'));
+            carouselDots.forEach(dot => dot.classList.remove('active'));
+            
+            // Show current slide
+            carouselItems[index].classList.add('active');
+            carouselDots[index].classList.add('active');
+            currentSlide = index;
+        }
+
+        function nextSlide() {
+            let nextIndex = (currentSlide + 1) % carouselItems.length;
+            showSlide(nextIndex);
+        }
+
+        // Add click events to dots
+        carouselDots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const index = parseInt(dot.getAttribute('data-index'));
+                showSlide(index);
+                resetInterval();
+            });
+        });
+
+        // Auto slide
+        function startInterval() {
+            slideInterval = setInterval(nextSlide, 5000);
+        }
+
+        function resetInterval() {
+            clearInterval(slideInterval);
+            startInterval();
+        }
+
+        // Initialize carousel
+        startInterval();
+
+        // Location card functionality
+        const locationCard = document.querySelector('.contact-card:first-child');
+        locationCard.addEventListener('click', () => {
+            window.open('https://www.google.com/maps/place/Accra,+Ghana', '_blank', 'noopener,noreferrer');
+        });
+
+        // Lightbox functionality
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxClose = document.getElementById('lightbox-close');
+        const lightboxPrev = document.getElementById('lightbox-prev');
+        const lightboxNext = document.getElementById('lightbox-next');
+        const lightboxCounter = document.getElementById('lightbox-counter');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        
+        let currentImageIndex = 0;
+        const images = Array.from(galleryItems).map(item => ({
+            src: item.querySelector('img').src,
+            alt: item.querySelector('img').alt
+        }));
+
+        // Open lightbox when clicking on gallery item
+        galleryItems.forEach((item, index) => {
+            item.addEventListener('click', () => {
+                currentImageIndex = index;
+                updateLightbox();
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        // Close lightbox
+        lightboxClose.addEventListener('click', () => {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+
+        // Navigate to previous image
+        lightboxPrev.addEventListener('click', () => {
+            currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
+            updateLightbox();
+        });
+
+        // Navigate to next image
+        lightboxNext.addEventListener('click', () => {
+            currentImageIndex = (currentImageIndex + 1) % images.length;
+            updateLightbox();
+        });
+
+        // Update lightbox content
+        function updateLightbox() {
+            lightboxImg.src = images[currentImageIndex].src;
+            lightboxImg.alt = images[currentImageIndex].alt;
+            lightboxCounter.textContent = `${currentImageIndex + 1} / ${images.length}`;
+        }
+
+        // Close lightbox with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+            
+            // Navigate with arrow keys
+            if (lightbox.classList.contains('active')) {
+                if (e.key === 'ArrowLeft') {
+                    currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
+                    updateLightbox();
+                } else if (e.key === 'ArrowRight') {
+                    currentImageIndex = (currentImageIndex + 1) % images.length;
+                    updateLightbox();
+                }
+            }
+        });
+
+        // Close lightbox when clicking on the background
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(10, 14, 23, 0.98)';
+                header.style.boxShadow = '0 5px 25px rgba(0, 0, 0, 0.4)';
+            } else {
+                header.style.background = 'rgba(10, 14, 23, 0.95)';
+                header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.4)';
+            }
+        });
+    </script>
+</body>
+</html>
